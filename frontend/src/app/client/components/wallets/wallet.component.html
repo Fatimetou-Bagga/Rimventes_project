@@ -1,0 +1,41 @@
+<div class="wallet-page">
+  <div class="top-card">
+    <div class="title">Solde disponible</div>
+    <div class="amount">{{ balance | number:'1.2-2' }} MRU</div>
+    <button class="btn-outline" routerLink="/client/wallet">Recharger</button>
+  </div>
+
+  <div class="panel">
+    <h3>Ajouter des fonds</h3>
+
+    <div *ngIf="message" class="msg success">{{ message }}</div>
+    <div *ngIf="error" class="msg error">{{ error }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>Montant (MRU)</label>
+      <input type="number" formControlName="amount" class="input" />
+
+      <div class="quick">
+        <button type="button" (click)="setAmount(20)">20</button>
+        <button type="button" (click)="setAmount(50)">50</button>
+        <button type="button" (click)="setAmount(100)">100</button>
+      </div>
+
+      <label>Carte</label>
+      <select class="input" formControlName="cardId">
+        <option *ngFor="let c of cards" [value]="c.id">
+          {{ c.cardNumber }} - {{ c.cardHolderName }}
+        </option>
+      </select>
+
+      <div class="actions">
+        <button class="btn" type="submit" [disabled]="form.invalid || loading">
+          {{ loading ? '...' : 'Confirmer' }}
+        </button>
+        <button class="btn-cancel" type="button" (click)="form.reset({amount: 50, cardId: cards[0]?.id})">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

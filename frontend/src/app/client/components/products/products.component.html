@@ -1,0 +1,98 @@
+<div class="products-page">
+  <div class="header">
+    <h2>Nos Produits</h2>
+
+    <div class="filters">
+      <select
+        [(ngModel)]="selectedCategory"
+        (change)="filterByCategory()"
+        class="form-control"
+      >
+        <option value="">Toutes les catégories</option>
+        <option *ngFor="let cat of categories" [value]="cat.id">
+          {{ cat.name }}
+        </option>
+      </select>
+
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="search()"
+        placeholder="Rechercher un produit..."
+        class="form-control"
+      />
+    </div>
+  </div>
+
+  <div class="products-grid" *ngIf="filteredProducts.length > 0">
+    <div class="product-card" *ngFor="let product of filteredProducts">
+      <div class="product-image">
+        <img
+          [src]="imgUrl(product)"
+          (error)="onImgError($event)"
+          [alt]="product.name"
+        />
+
+        <span class="stock-badge" [class.out-of-stock]="product.stock === 0">
+          {{ product.stock > 0 ? 'En stock' : 'Rupture' }}
+        </span>
+      </div>
+
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+
+        <p class="category">
+          {{ product.category?.name || 'Sans catégorie' }}
+        </p>
+
+        <p class="description">
+          {{ product.description | slice: 0 : 100 }}...
+        </p>
+
+        <div class="product-footer">
+          <span class="price">{{ product.price }} MRU</span>
+
+          <div class="footer-actions">
+            <button
+              type="button"
+              class="icon-btn"
+              title="Ajouter au panier"
+              (click)="addToCart(product.id)"
+              [disabled]="product.stock === 0"
+            >
+              <app-icon name="cartPlus" [size]="18"></app-icon>
+            </button>
+
+            <a
+              class="btn btn-primary"
+              [routerLink]="['/client/products', product.id]"
+            >
+              Voir détails
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="filteredProducts.length === 0">
+    <app-icon name="search" [size]="36"></app-icon>
+    <p><strong>Aucun produit trouvé</strong></p>
+    <small>Essayez un autre mot-clé ou une autre catégorie.</small>
+  </div>
+
+  <!--  TOAST -->
+  <div class="toast" *ngIf="toast.visible" [class.show]="toast.visible" [class.error]="toast.type === 'error'">
+    <div class="toast-icon">
+      <app-icon [name]="toast.type === 'success' ? 'check' : 'x'" [size]="18"></app-icon>
+    </div>
+    <div class="toast-content">
+      <div class="toast-title">{{ toast.title }}</div>
+      <div class="toast-message">{{ toast.message }}</div>
+    </div>
+
+    <button type="button" class="toast-close" (click)="hideToast()" aria-label="Fermer">
+      <app-icon name="x" [size]="16"></app-icon>
+    </button>
+  </div>
+</div>

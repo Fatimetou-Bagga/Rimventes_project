@@ -1,0 +1,92 @@
+<div class="product-detail" *ngIf="product">
+  <button class="btn-back" routerLink="/client/products">
+    ← Retour aux produits
+  </button>
+
+  <div class="detail-container">
+    <div class="image-section">
+    <img [src]="imgUrl(product?.image)" (error)="onImgError($event)" [alt]="product?.name" />
+
+    </div>
+
+    <div class="info-section">
+      <div class="category-badge">
+        {{ product.category.name }}
+      </div>
+
+      <h1>{{ product.name }}</h1>
+
+      <div class="price-section">
+        <span class="price">{{ product.price }} MRU</span>
+
+        <span class="stock" [class.out]="product.stock === 0">
+          {{
+            product.stock > 0
+              ? product.stock + ' en stock'
+              : 'Rupture de stock'
+          }}
+        </span>
+      </div>
+
+      <div class="description">
+        <h3>Description</h3>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <div class="add-to-cart" *ngIf="product.stock > 0">
+        <div class="quantity-selector">
+          <label>Quantité:</label>
+
+          <div class="quantity-controls">
+            <button (click)="decreaseQuantity()" [disabled]="quantity <= 1">-</button>
+
+            <input
+              type="number"
+              [(ngModel)]="quantity"
+              min="1"
+              [max]="product.stock"
+            />
+
+            <button
+              (click)="increaseQuantity()"
+              [disabled]="quantity >= product.stock"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-add-cart" (click)="addToCart()" [disabled]="adding">
+          <ng-container *ngIf="!adding; else addingTpl">
+            <app-icon name="cart" [size]="18"></app-icon>
+            Ajouter au panier
+          </ng-container>
+          <ng-template #addingTpl>
+            <app-icon name="clock" [size]="18"></app-icon>
+            Ajout en cours...
+          </ng-template>
+        </button>
+      </div>
+
+      <div class="out-of-stock-message" *ngIf="product.stock === 0">
+        <p>
+          <app-icon name="x" [size]="18"></app-icon>
+          Ce produit n'est plus disponible pour le moment
+        </p>
+      </div>
+
+      <div class="success-message" *ngIf="successMessage">
+        <app-icon name="check" [size]="18"></app-icon>
+        {{ successMessage }}
+      </div>
+      <div class="error-message" *ngIf="errorMessage">
+        <app-icon name="x" [size]="18"></app-icon>
+        {{ errorMessage }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading" *ngIf="!product">
+  <p>Chargement...</p>
+</div>

@@ -1,0 +1,141 @@
+/* Style 3 - Checkout */
+.checkout { padding: 18px 0 30px; }
+.grid { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: start; }
+@media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+.heading h1 { margin: 0; font-size: 28px; letter-spacing: .2px; }
+.heading p { margin: 6px 0 0; }
+
+.block { padding: 18px; }
+.block-title {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 12px;
+}
+.block-title.small { margin-bottom: 10px; }
+.block-title h2 { margin: 0; font-size: 18px; }
+.block-title h3 { margin: 0; font-size: 16px; }
+
+.items { display: grid; gap: 10px; }
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+}
+.row-left { display: grid; gap: 2px; }
+.name { font-weight: 650; }
+.price { font-weight: 650; }
+
+.total {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.amount { font-size: 20px; font-weight: 750; }
+
+.pay-grid { display: grid; gap: 12px; }
+.pay-option {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.pay-option:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.pay-option.selected {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.08);
+}
+.pay-icon {
+  width: 42px; height: 42px;
+  border-radius: 16px;
+  display: grid; place-items: center;
+  background: rgba(37, 99, 235, 0.10);
+  color: var(--primary);
+}
+.pay-title { font-weight: 750; }
+.pay-badge { justify-self: end; }
+
+.card-select { padding: 14px; }
+.cards { display: grid; gap: 10px; margin-top: 10px; }
+.card-item {
+  display: grid; gap: 6px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+}
+.card-item.selected { border-color: rgba(37, 99, 235, 0.35); background: rgba(37, 99, 235, 0.08); }
+.card-line { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; }
+.card-type { text-transform: uppercase; font-size: 12px; letter-spacing: .8px; }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+
+.side .block h3 { margin: 0 0 10px; font-size: 16px; }
+.side-title { display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: start; }
+.side-icon {
+  width: 42px; height: 42px;
+  border-radius: 16px;
+  display: grid; place-items: center;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--success);
+}
+
+.help { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.help li { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.alert-danger { border-color: rgba(239, 68, 68, 0.35); }
+
+.success { padding: 18px 0 30px; }
+.success-card { padding: 20px; }
+.success-top { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.success-icon {
+  width: 46px; height: 46px;
+  border-radius: 18px;
+  display: grid; place-items: center;
+  background: rgba(22, 163, 74, 0.14);
+  color: var(--success);
+}
+.success-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+@media (max-width: 700px) { .success-details { grid-template-columns: 1fr; } }
+.detail {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  display: grid; gap: 4px;
+}
+
+.success-note { margin-bottom: 14px; }
+
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}

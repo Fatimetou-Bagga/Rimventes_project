@@ -1,0 +1,82 @@
+<div class="cart-page">
+  <h2 class="page-title">
+    <app-icon name="cart" [size]="24"></app-icon>
+    Mon Panier
+  </h2>
+
+  <div class="cart-content" *ngIf="cart && cart.items.length > 0">
+    <div class="cart-items">
+      <div class="cart-item" *ngFor="let item of cart.items">
+       <img [src]="imgUrl(item.productImage)" (error)="onImgError($event)" [alt]="item.productName" />
+
+
+        <div class="item-info">
+          <h3>{{ item.productName }}</h3>
+          <p class="item-price">{{ item.productPrice }} MRU</p>
+        </div>
+
+        <div class="quantity-controls">
+          <button (click)="decreaseQuantity(item)" [disabled]="updating">-</button>
+
+          <input
+            type="number"
+            [(ngModel)]="item.quantity"
+            (change)="updateQuantity(item)"
+            min="1"
+            [disabled]="updating"
+          />
+
+          <button (click)="increaseQuantity(item)" [disabled]="updating">+</button>
+        </div>
+
+        <div class="item-subtotal">
+          <p class="subtotal">{{ item.subtotal }} MRU</p>
+        </div>
+
+        <button class="btn-remove" (click)="removeItem(item)" [disabled]="updating" aria-label="Supprimer l'article">
+          <app-icon name="trash" [size]="18"></app-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Résumé de la commande</h3>
+
+      <div class="summary-line">
+        <span>Sous-total:</span>
+        <span>{{ cart.total }} MRU</span>
+      </div>
+
+      <div class="summary-line total">
+        <span>Total:</span>
+        <span>{{ cart.total }} MRU</span>
+      </div>
+
+      <button class="btn btn-checkout" (click)="goToCheckout()">
+        Passer la commande
+      </button>
+
+      <button class="btn btn-continue" routerLink="/client/products">
+        Continuer mes achats
+      </button>
+
+      <button class="btn btn-clear" (click)="clearCart()" [disabled]="updating">
+        Vider le panier
+      </button>
+    </div>
+  </div>
+
+  <div class="empty-cart" *ngIf="!cart || cart.items.length === 0">
+    <div class="empty-icon" aria-hidden="true">
+      <app-icon name="cart" [size]="52"></app-icon>
+    </div>
+    <h3>Votre panier est vide</h3>
+    <p>Ajoutez des produits pour commencer vos achats</p>
+    <button class="btn btn-primary" routerLink="/client/products">
+      Voir les produits
+    </button>
+  </div>
+
+  <div class="message success" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="message error" *ngIf="errorMessage">{{ errorMessage }}</div>
+</div>

@@ -1,0 +1,23 @@
+.wallet-page { padding: 30px; max-width: 900px; margin: 0 auto; }
+.top-card {
+  background: linear-gradient(180deg,#1e5bff,#1347d9);
+  color: #fff; border-radius: 16px; padding: 24px; margin-bottom: 20px;
+}
+.title { opacity: .9; font-weight: 600; }
+.amount { font-size: 52px; font-weight: 800; margin: 10px 0 18px; }
+.btn-outline { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.35);
+  color:#fff; padding: 12px 18px; border-radius: 12px; cursor:pointer;
+}
+
+.panel { background:#fff; border-radius: 16px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+.input { width:100%; padding: 12px; border:1px solid #ddd; border-radius: 10px; margin: 8px 0 16px; }
+.quick { display:flex; gap: 12px; margin-bottom: 16px; }
+.quick button { flex:1; padding:12px; border-radius: 12px; border:1px solid #e3e3e3; background:#f3f4f6; cursor:pointer; font-weight:700; }
+
+.actions { display:flex; gap:12px; margin-top: 6px; }
+.btn { flex:1; padding: 14px; border:none; border-radius: 12px; background:#1e5bff; color:#fff; font-weight:800; cursor:pointer; }
+.btn-cancel { width: 160px; padding: 14px; border:none; border-radius: 12px; background:#eee; font-weight:800; cursor:pointer; }
+
+.msg { padding: 10px 12px; border-radius: 10px; margin: 10px 0; }
+.success { background: #e7f7ee; color: #1f7a3a; }
+.error { background: #fde8e8; color: #b42318; }

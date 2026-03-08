@@ -1,0 +1,210 @@
+<div class="checkout" *ngIf="!orderSuccess">
+  <div class="container grid">
+    <section class="main">
+      <div class="heading">
+        <h1>Finaliser la commande</h1>
+        <p class="muted">Choisissez un mode de paiement et confirmez en toute sécurité.</p>
+      </div>
+
+      <div class="alert alert-danger" *ngIf="errorMessage">
+        <app-icon name="x" [size]="18"></app-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <div class="card block" *ngIf="cart">
+        <div class="block-title">
+          <h2>Récapitulatif</h2>
+          <span class="badge">{{ cart.items.length }} article(s)</span>
+        </div>
+
+        <div class="items">
+          <div class="row" *ngFor="let item of cart.items">
+            <div class="row-left">
+              <div class="name">{{ item.productName }}</div>
+              <div class="muted">Quantité : {{ item.quantity }}</div>
+            </div>
+            <div class="price">{{ item.subtotal }} MRU</div>
+          </div>
+        </div>
+
+        <div class="total">
+          <span class="muted">Total à payer</span>
+          <span class="amount">{{ cart.total }} MRU</span>
+        </div>
+      </div>
+
+      <div class="card block">
+        <div class="block-title">
+          <h2>Paiement</h2>
+          <span class="muted">Wallet ou carte bancaire</span>
+        </div>
+
+        <form [formGroup]="checkoutForm" class="pay-grid">
+          <button
+            type="button"
+            class="pay-option"
+            [class.selected]="paymentMethodCtrl.value === 'WALLET'"
+            (click)="selectPaymentMethod('WALLET')"
+          >
+            <div class="pay-icon">
+              <app-icon name="wallet" [size]="18"></app-icon>
+            </div>
+
+            <div class="pay-meta">
+              <div class="pay-title">Portefeuille RIMVentes</div>
+              <div class="muted">Solde : {{ currentUser?.walletBalance || 0 }} MRU</div>
+            </div>
+
+            <div class="pay-badge">
+              <span class="badge badge-success" *ngIf="hasSufficientBalance()">
+                <app-icon name="check" [size]="14"></app-icon>
+                Solde suffisant
+              </span>
+              <span class="badge badge-danger" *ngIf="!hasSufficientBalance()">
+                <app-icon name="x" [size]="14"></app-icon>
+                Solde insuffisant
+              </span>
+            </div>
+
+            <input type="radio" class="sr" formControlName="paymentMethod" value="WALLET" />
+          </button>
+
+          <button
+            type="button"
+            class="pay-option"
+            [class.selected]="paymentMethodCtrl.value === 'CREDIT_CARD'"
+            (click)="selectPaymentMethod('CREDIT_CARD')"
+          >
+            <div class="pay-icon">
+              <app-icon name="card" [size]="18"></app-icon>
+            </div>
+
+            <div class="pay-meta">
+              <div class="pay-title">Carte bancaire</div>
+              <div class="muted">Paiement sécurisé</div>
+            </div>
+
+            <input type="radio" class="sr" formControlName="paymentMethod" value="CREDIT_CARD" />
+          </button>
+
+          <div class="card-select card" *ngIf="paymentMethodCtrl.value === 'CREDIT_CARD'">
+            <div class="block-title small">
+              <h3>Cartes enregistrées</h3>
+              <a routerLink="/client/cards">Ajouter une carte</a>
+            </div>
+
+            <div *ngIf="cards.length > 0" class="cards">
+              <label
+                class="card-item"
+                *ngFor="let card of cards"
+                [class.selected]="selectedCardCtrl.value === card.id"
+                (click)="$event.stopPropagation(); selectCard(card.id)"
+              >
+                <input type="radio" class="sr" formControlName="selectedCardId" [value]="card.id" />
+                <div class="card-line">
+                  <app-icon name="card" [size]="16"></app-icon>
+                  <span class="card-type">{{ card.cardType }}</span>
+                  <span class="muted">•••• {{ card.cardNumber?.slice(-4) }}</span>
+                </div>
+                <div class="muted">Expire : {{ card.expiryDate }}</div>
+              </label>
+            </div>
+
+            <div class="muted" *ngIf="cards.length === 0">
+              Aucune carte enregistrée. Ajoutez-en une pour payer par carte.
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="actions">
+        <a class="btn" routerLink="/client/cart">
+          <app-icon name="arrowLeft" [size]="18"></app-icon>
+          Retour au panier
+        </a>
+
+        <button class="btn btn-primary" (click)="confirmOrder()" [disabled]="!canConfirmOrder() || processing">
+          <app-icon name="check" [size]="18"></app-icon>
+          {{ processing ? 'Traitement...' : 'Confirmer la commande' }}
+        </button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card block">
+        <div class="side-title">
+          <div class="side-icon">
+            <app-icon name="shield" [size]="18"></app-icon>
+          </div>
+          <div>
+            <h3>Paiement sécurisé</h3>
+            <p class="muted">Vos informations sont protégées et chiffrées.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card block">
+        <h3>Besoin d'aide ?</h3>
+
+        <ul class="help">
+          <li><app-icon name="phone" [size]="16"></app-icon> <span>+222 XX XX XX XX</span></li>
+          <li><app-icon name="mail" [size]="16"></app-icon> <span>support@rimventes.com</span></li>
+          <li><app-icon name="clock" [size]="16"></app-icon> <span>Lun–Sam : 09:00–18:00</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="success" *ngIf="orderSuccess">
+  <div class="container">
+    <div class="card success-card">
+      <div class="success-top">
+        <div class="success-icon">
+          <app-icon name="check" [size]="20"></app-icon>
+        </div>
+        <div>
+          <h1>Commande confirmée</h1>
+          <p class="muted">Votre commande a été enregistrée avec succès.</p>
+        </div>
+      </div>
+
+      <div class="success-details">
+        <div class="detail">
+          <span class="muted">Référence</span>
+          <span>#{{ orderId }}</span>
+        </div>
+        <div class="detail">
+          <span class="muted">Montant</span>
+          <span>{{ orderAmount }} MRU</span>
+        </div>
+        <div class="detail">
+          <span class="muted">Paiement</span>
+          <span>{{ getPaymentMethodLabel(paymentMethod) }}</span>
+        </div>
+        <div class="detail">
+          <span class="muted">Date</span>
+          <span>{{ orderDate | date:'dd/MM/yyyy à HH:mm' }}</span>
+        </div>
+      </div>
+
+      <div class="success-note">
+        <span class="badge">
+          <app-icon name="mail" [size]="14"></app-icon>
+          Un email de confirmation a été envoyé.
+        </span>
+      </div>
+
+      <div class="actions">
+        <a class="btn" routerLink="/client/orders">
+          <app-icon name="orders" [size]="18"></app-icon>
+          Mes commandes
+        </a>
+        <a class="btn btn-primary" routerLink="/client/products">
+          <app-icon name="search" [size]="18"></app-icon>
+          Continuer mes achats
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

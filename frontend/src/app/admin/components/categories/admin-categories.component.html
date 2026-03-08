@@ -1,0 +1,92 @@
+<div class="page">
+  <div class="page-head">
+    <h2 class="page-title">
+      <app-icon name="tag" [size]="20"></app-icon>
+      <span>Gestion des Catégories</span>
+    </h2>
+
+    <button class="btn btn-primary" type="button" (click)="toggleForm()">
+      <app-icon [name]="showAddForm ? 'x' : 'plus'" [size]="18"></app-icon>
+      <span>{{ showAddForm ? 'Annuler' : 'Nouvelle catégorie' }}</span>
+    </button>
+  </div>
+
+<div class="panel" *ngIf="showAddForm">
+    <h3 class="card-title">{{ editingCategory ? 'Modifier' : 'Ajouter' }} une catégorie</h3>
+
+    <form [formGroup]="categoryForm" (ngSubmit)="saveCategory()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nom *</label>
+          <input type="text" formControlName="name" class="input" />
+        </div>
+
+        <div class="form-group">
+          <label>Image</label>
+          <div class="file-row">
+            <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*" class="file-input" />
+            <button class="btn" type="button" (click)="fileInput.click()">
+              <app-icon name="upload" [size]="18"></app-icon>
+              <span>Choisir une image</span>
+            </button>
+            <span class="file-name muted" [title]="selectedFile?.name || ''">
+              {{ selectedFile?.name || 'Aucun fichier choisi' }}
+            </span>
+          </div>
+
+          <div class="preview" *ngIf="previewUrl">
+            <img [src]="previewUrl" alt="Aperçu" />
+            <button class="btn" type="button" (click)="clearFile()">
+              <app-icon name="x" [size]="18"></app-icon>
+              <span>Retirer</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label>Description</label>
+          <textarea formControlName="description" class="input" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="categoryForm.invalid || saving">
+          <app-icon name="check" [size]="18"></app-icon>
+          <span>{{ saving ? 'Enregistrement...' : 'Enregistrer' }}</span>
+        </button>
+
+        <button type="button" class="btn" (click)="cancelEdit()">
+          <app-icon name="x" [size]="18"></app-icon>
+          <span>Annuler</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="grid" *ngIf="categories.length > 0">
+    <div class="tile" *ngFor="let category of categories">
+      <div class="tile-media">
+        <img [src]="imgUrl(category)" (error)="onImgError($event)" [alt]="category.name" />
+      </div>
+
+      <div class="tile-body">
+        <h3 class="tile-title">{{ category.name }}</h3>
+        <p class="tile-sub muted">{{ category.description }}</p>
+      </div>
+
+      <div class="tile-actions">
+        <button class="btn" type="button" (click)="editCategory(category)">
+          <app-icon name="edit" [size]="18"></app-icon>
+          <span>Modifier</span>
+        </button>
+
+        <button class="btn btn-danger" type="button" (click)="deleteCategory(category)">
+          <app-icon name="trash" [size]="18"></app-icon>
+          <span>Supprimer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="muted" *ngIf="categories.length === 0">Aucune catégorie trouvée.</p>
+</div>

@@ -1,0 +1,72 @@
+<div class="layout">
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <a class="brand" routerLink="/client/products">
+        <span class="brand-icon">
+          <app-icon name="brand" [size]="18"></app-icon>
+        </span>
+        <span class="brand-text">RIMVentes</span>
+      </a>
+
+      <nav class="nav">
+        <a routerLink="/client/products" routerLinkActive="active" (click)="closeMenu()">
+          <app-icon name="search" [size]="18"></app-icon>
+          <span>Produits</span>
+        </a>
+        <a routerLink="/client/cart" routerLinkActive="active" (click)="closeMenu()" class="nav-cart">
+          <span class="nav-icon">
+            <app-icon name="cart" [size]="18"></app-icon>
+            <span class="badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+          </span>
+          <span>Panier</span>
+        </a>
+        <a routerLink="/client/orders" routerLinkActive="active" (click)="closeMenu()">
+          <app-icon name="orders" [size]="18"></app-icon>
+          <span>Commandes</span>
+        </a>
+        <a routerLink="/client/wallet" routerLinkActive="active" (click)="closeMenu()">
+          <app-icon name="wallet" [size]="18"></app-icon>
+          <span>Wallet</span>
+        </a>
+      </nav>
+
+      <div class="actions">
+        <button class="btn icon-btn" type="button" (click)="toggleTheme()" aria-label="Changer de thème">
+          <app-icon [name]="theme.current === 'dark' ? 'sun' : 'moon'" [size]="18"></app-icon>
+        </button>
+
+        <button class="user" type="button" (click)="toggleMenu()">
+          <span class="avatar">
+            <app-icon name="user" [size]="18"></app-icon>
+          </span>
+          <div class="user-meta">
+            <div class="user-name">{{ currentUser?.firstName || 'Client' }} {{ currentUser?.lastName || '' }}</div>
+            <div class="user-sub muted">
+              <app-icon name="wallet" [size]="14"></app-icon>
+              <span>{{ currentUser?.walletBalance || 0 }} MRU</span>
+            </div>
+          </div>
+        </button>
+
+        <div class="menu" *ngIf="menuOpen">
+          <a routerLink="/client/profile" (click)="closeMenu()">
+            <app-icon name="user" [size]="16"></app-icon>
+            Profil
+          </a>
+          <a routerLink="/client/cards" (click)="closeMenu()">
+            <app-icon name="card" [size]="16"></app-icon>
+            Cartes
+          </a>
+          <button class="menu-logout" type="button" (click)="logout()">
+            <app-icon name="logout" [size]="16"></app-icon>
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

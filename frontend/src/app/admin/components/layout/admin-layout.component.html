@@ -1,0 +1,65 @@
+<div class="layout">
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <!-- Brand -->
+      <a class="brand" routerLink="/admin">
+        <span class="brand-icon">
+          <app-icon name="brand" [size]="18"></app-icon>
+        </span>
+        <span class="brand-text">RIMVentes Admin</span>
+      </a>
+
+      <!-- Nav -->
+      <nav class="nav">
+        <a routerLink="/admin/products" routerLinkActive="active" (click)="closeMenu()">
+          <app-icon name="box" [size]="18"></app-icon>
+          <span>Produits</span>
+        </a>
+        <a routerLink="/admin/categories" routerLinkActive="active" (click)="closeMenu()">
+          <app-icon name="tag" [size]="18"></app-icon>
+          <span>Catégories</span>
+        </a>
+        <a routerLink="/admin/orders" routerLinkActive="active" (click)="closeMenu()">
+          <app-icon name="orders" [size]="18"></app-icon>
+          <span>Commandes</span>
+        </a>
+        
+      </nav>
+
+      <!-- Actions -->
+      <div class="actions" (click)="$event.stopPropagation()">
+        <button class="btn icon-btn" type="button" (click)="theme.toggle()" aria-label="Changer de thème">
+          <app-icon [name]="theme.current === 'dark' ? 'sun' : 'moon'" [size]="18"></app-icon>
+        </button>
+
+        <button class="user" type="button" (click)="toggleMenu()">
+          <span class="avatar">
+            <app-icon name="shield" [size]="18"></app-icon>
+          </span>
+          <div class="user-meta">
+            <div class="user-name">{{ auth.currentUserValue?.firstName || 'Admin' }} {{ auth.currentUserValue?.lastName || '' }}</div>
+            <div class="user-sub muted">
+              <app-icon name="shield" [size]="14"></app-icon>
+              <span>Administrateur</span>
+            </div>
+          </div>
+        </button>
+
+        <div class="menu" *ngIf="menuOpen">
+          <a routerLink="/admin/profile" (click)="closeMenu()">
+            <app-icon name="user" [size]="16"></app-icon>
+            Profil
+          </a>
+          <button class="menu-logout" type="button" (click)="logout()">
+            <app-icon name="logout" [size]="16"></app-icon>
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

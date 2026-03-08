@@ -1,0 +1,137 @@
+<div class="cards-page">
+  <h1 class="page-title">
+    <app-icon name="card" [size]="26"></app-icon>
+    Mes Cartes Bancaires
+  </h1>
+
+  <div class="cards-container">
+
+    <div class="cards-list">
+      <h3>Cartes enregistrées</h3>
+
+      <div class="cards-grid" *ngIf="cards.length > 0">
+        <div class="card-item" *ngFor="let card of cards">
+          <div class="card-visual" [ngClass]="getCardClass(card.cardType)">
+            <div class="card-type">{{ card.cardType }}</div>
+            <div class="card-number">{{ card.cardNumber }}</div>
+
+            <div class="card-footer">
+              <div class="card-holder">{{ card.cardHolderName }}</div>
+              <div class="card-expiry">{{ card.expiryDate }}</div>
+            </div>
+          </div>
+
+          <button
+            class="btn-delete"
+            (click)="deleteCard(card)"
+            [disabled]="deleting"
+          >
+            <app-icon name="trash" [size]="16"></app-icon>
+            Supprimer
+          </button>
+        </div>
+      </div>
+
+      <!-- AUCUNE CARTE -->
+      <div class="no-cards" *ngIf="cards.length === 0">
+        <app-icon name="card" [size]="40"></app-icon>
+        <p class="no-title">Aucune carte enregistrée</p>
+        <p class="no-subtitle">
+          Ajoutez une carte pour faciliter vos paiements
+        </p>
+      </div>
+    </div>
+
+    <!-- FORM AJOUT -->
+    <div class="add-card-form">
+      <h3>Ajouter une carte</h3>
+
+      <form [formGroup]="cardForm" (ngSubmit)="addCard()">
+        <div class="form-group">
+          <label for="cardNumber">Numéro de carte *</label>
+          <input
+            type="text"
+            id="cardNumber"
+            formControlName="cardNumber"
+            class="form-control"
+            placeholder="1234 5678 9012 3456"
+            maxlength="16"
+          />
+
+          <small
+            class="error"
+            *ngIf="cardForm.get('cardNumber')?.invalid && cardForm.get('cardNumber')?.touched"
+          >
+            Numéro invalide (16 chiffres)
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="cardHolderName">Nom sur la carte *</label>
+          <input
+            type="text"
+            id="cardHolderName"
+            formControlName="cardHolderName"
+            class="form-control"
+            placeholder="JOHN DOE"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expiryDate">Date d'expiration *</label>
+            <input
+              type="text"
+              id="expiryDate"
+              formControlName="expiryDate"
+              class="form-control"
+              placeholder="MM/YY"
+              maxlength="5"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="cvv">CVV *</label>
+            <input
+              type="text"
+              id="cvv"
+              formControlName="cvv"
+              class="form-control"
+              placeholder="123"
+              maxlength="4"
+            />
+          </div>
+        </div>
+
+        <!-- INFO SÉCURITÉ -->
+        <div class="form-info">
+          <app-icon name="shield" [size]="18"></app-icon>
+          <span>
+            Vos informations de carte sont sécurisées et cryptées
+          </span>
+        </div>
+
+        <!-- MESSAGES -->
+        <div class="success-message" *ngIf="successMessage">
+          <app-icon name="check" [size]="16"></app-icon>
+          {{ successMessage }}
+        </div>
+
+        <div class="error-message" *ngIf="errorMessage">
+          <app-icon name="x" [size]="16"></app-icon>
+          {{ errorMessage }}
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="cardForm.invalid || adding"
+        >
+          <app-icon name="plus" [size]="16"></app-icon>
+          {{ adding ? 'Ajout en cours...' : 'Ajouter la carte' }}
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>

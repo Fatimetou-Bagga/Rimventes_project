@@ -1,0 +1,85 @@
+<div class="orders-page">
+  <h2 class="page-title">
+    <app-icon name="orders" [size]="24"></app-icon>
+    Mes Commandes
+  </h2>
+
+  <div class="orders-list" *ngIf="orders.length > 0">
+    <div class="order-card" *ngFor="let order of orders">
+      <div class="order-header">
+        <div>
+          <h3>Commande #{{ order.id }}</h3>
+          <p class="order-date">
+            {{ order.createdAt | date: 'dd/MM/yyyy à HH:mm' }}
+          </p>
+        </div>
+
+        <div class="order-status" [ngClass]="getStatusClass(order.status)">
+          {{ getStatusLabel(order.status) }}
+        </div>
+      </div>
+
+      <div class="order-details">
+        <div class="detail-item">
+          <span class="label">Mode de paiement:</span>
+          <span>{{ getPaymentMethodLabel(order.paymentMethod) }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">Nombre d'articles:</span>
+          <span>{{ order.items.length }}</span>
+
+        </div>
+
+        <div class="detail-item total">
+          <span class="label">Total:</span>
+          <span class="amount">{{ order.totalAmount }} MRU</span>
+        </div>
+      </div>
+
+      <div class="order-items">
+        <h4>Articles commandés:</h4>
+
+        <div class="item" *ngFor="let item of order.items">
+          <span class="item-name">{{ item.productName }}</span>
+          <span class="item-qty">x{{ item.quantity }}</span>
+          <span class="item-price">{{ item.subtotal }} MRU</span>
+        </div>
+      </div>
+
+      <div class="order-actions">
+        <button class="btn btn-view" (click)="viewOrderDetails(order)">
+          <app-icon name="search" [size]="16"></app-icon>
+          Voir détails
+        </button>
+        <button
+  class="btn btn-invoice"
+  (click)="onDownloadInvoice(order.id)"
+  [disabled]="downloadingId === order.id"
+  [class.loading]="downloadingId === order.id"
+  title="Télécharger la facture"
+>
+  <app-icon name="file" [size]="16"></app-icon>
+  <span *ngIf="downloadingId !== order.id">Facture</span>
+  <span *ngIf="downloadingId === order.id">Téléchargement</span>
+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-orders" *ngIf="orders.length === 0 && !loading">
+    <div class="empty-icon" aria-hidden="true">
+      <app-icon name="orders" [size]="44"></app-icon>
+    </div>
+    <h3>Aucune commande</h3>
+    <p>Vous n'avez pas encore passé de commande</p>
+    <button class="btn btn-primary" routerLink="/client/products">
+      <app-icon name="search" [size]="16"></app-icon>
+      Commencer mes achats
+    </button>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <p>Chargement de vos commandes...</p>
+  </div>
+</div>

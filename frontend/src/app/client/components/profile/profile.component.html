@@ -1,0 +1,109 @@
+<div class="profile-page">
+  <h2>Mon Profil</h2>
+
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  <div class="profile-container">
+    <div class="profile-card">
+      <h3>Informations personnelles</h3>
+
+      <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input class="form-control" type="text" formControlName="firstName" />
+          </div>
+
+          <div class="form-group">
+            <label>Nom</label>
+            <input class="form-control" type="text" formControlName="lastName" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input class="form-control" type="text" formControlName="phone" />
+            <small>8 à 15 chiffres</small>
+          </div>
+
+          <div class="form-group">
+            <label>Adresse</label>
+            <input class="form-control" type="text" formControlName="address" />
+          </div>
+        </div>
+
+        <button
+          class="btn btn-primary"
+          type="submit"
+          [disabled]="profileForm.invalid || updating"
+        >
+          {{ updating ? 'Mise à jour...' : 'Mettre à jour' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- Carte Wallet -->
+    <div class="wallet-card">
+      <h3>Mon Wallet</h3>
+
+      <div class="wallet-balance">
+        <div class="balance-label">Solde actuel</div>
+        <div class="balance-amount">
+          {{ currentUser?.walletBalance ?? 0 }} MRU
+        </div>
+      </div>
+
+      <div class="wallet-info">
+        <p>
+          Ton solde wallet est utilisé automatiquement lors des paiements par
+          portefeuille.
+        </p>
+      </div>
+
+      <button class="btn btn-secondary" type="button" (click)="viewWalletHistory()">
+        Voir Wallet
+      </button>
+    </div>
+
+    <div class="stats-card">
+      <h3>Statistiques</h3>
+
+      <div class="stat-item">
+        <div class="stat-icon">
+  <app-icon name="orders" [size]="22"></app-icon>
+</div>
+
+        <div>
+          <div class="stat-value">{{ stats.totalOrders }}</div>
+          <div class="stat-label">Commandes</div>
+        </div>
+      </div>
+
+      <div class="stat-item">
+       <div class="stat-icon">
+  <app-icon name="wallet" [size]="22"></app-icon>
+</div>
+
+        <div>
+          <div class="stat-value">{{ stats.totalSpent }}</div>
+          <div class="stat-label">Total dépensé</div>
+        </div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-icon">
+  <app-icon name="user" [size]="22"></app-icon>
+</div>
+
+        <div>
+          <div class="stat-value">
+            {{ currentUser ? (currentUser.firstName + ' ' + currentUser.lastName) : '-' }}
+          </div>
+          <div class="stat-label">Compte</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

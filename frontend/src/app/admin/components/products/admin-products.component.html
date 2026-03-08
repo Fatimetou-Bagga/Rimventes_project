@@ -1,0 +1,119 @@
+<div class="admin-products">
+  <div class="header">
+    <h2 class="page-title"><app-icon name="box" [size]="20"></app-icon><span>Gestion des Produits</span></h2>
+
+    <button class="btn btn-primary" type="button" (click)="toggleForm()">
+      <app-icon [name]="showAddForm ? 'x' : 'plus'" [size]="18"></app-icon>
+      <span>{{ showAddForm ? 'Annuler' : 'Nouveau produit' }}</span>
+    </button>
+  </div>
+
+  <div class="add-form" *ngIf="showAddForm">
+    <h3>{{ editingProduct ? 'Modifier' : 'Ajouter' }} un produit</h3>
+
+    <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nom *</label>
+          <input type="text" formControlName="name" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label>Prix (MRU) *</label>
+          <input type="number" formControlName="price" class="form-control" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Stock *</label>
+          <input type="number" formControlName="stock" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label>Catégorie *</label>
+          <select formControlName="categoryId" class="form-control">
+            <option value="">Sélectionner...</option>
+            <option *ngFor="let cat of categories" [value]="cat.id">
+              {{ cat.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea formControlName="description" class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Image</label>
+        <input
+          type="file"
+          (change)="onFileSelected($event)"
+          accept="image/*"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success" [disabled]="productForm.invalid || saving">
+          {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+        </button>
+
+        <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="products-table">
+    <table *ngIf="products.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Nom</th>
+          <th>Catégorie</th>
+          <th>Prix</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td>#{{ product.id }}</td>
+
+          <td>
+            <img
+               [src]="'http://localhost:8080' + product.image" 
+
+              [alt]="product.name"
+              class="product-thumb"
+            />
+          </td>
+
+          <td>{{ product.name }}</td>
+
+          <td>{{ product.category.name }}</td>
+
+
+          <td>{{ product.price }} MRU</td>
+
+          <td>
+            <span [class.low-stock]="product.stock < 10">{{ product.stock }}</span>
+          </td>
+
+          <td>
+            <button class="btn-edit" (click)="editProduct(product)"><app-icon name="edit" [size]="18"></app-icon></button>
+            <button class="btn-delete" (click)="deleteProduct(product)"><app-icon name="trash" [size]="18"></app-icon></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="no-data" *ngIf="products.length === 0">Aucun produit trouvé</p>
+  </div>
+</div>

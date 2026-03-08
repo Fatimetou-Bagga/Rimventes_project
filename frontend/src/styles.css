@@ -1,0 +1,139 @@
+/* =========================================================
+   RIMVentes - Style 3 (Premium Minimal) : Light/Dark Theme
+   - No external CSS framework
+   - Uses CSS variables + subtle gradients + soft borders
+========================================================= */
+
+:root,
+.theme-light {
+  --bg: #f7f7fb;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-2: rgba(255, 255, 255, 0.92);
+  --text: #0f172a;
+  --muted: #475569;
+  --border: rgba(15, 23, 42, 0.10);
+
+  --primary: #2563eb;
+  --primary-2: #60a5fa;
+  --danger: #ef4444;
+  --success: #16a34a;
+  --warning: #f59e0b;
+
+  --shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
+  --radius: 16px;
+
+  --focus: 0 0 0 3px rgba(37, 99, 235, 0.20);
+}
+
+.theme-dark {
+  --bg: #0b1220;
+  --surface: rgba(15, 23, 42, 0.65);
+  --surface-2: rgba(15, 23, 42, 0.82);
+  --text: #e5e7eb;
+  --muted: #a7b1c2;
+  --border: rgba(226, 232, 240, 0.12);
+
+  --primary: #60a5fa;
+  --primary-2: #93c5fd;
+  --danger: #f87171;
+  --success: #34d399;
+  --warning: #fbbf24;
+
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+  --radius: 16px;
+
+  --focus: 0 0 0 3px rgba(96, 165, 250, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(96, 165, 250, 0.22), transparent 55%),
+    radial-gradient(900px 520px at 90% 0%, rgba(37, 99, 235, 0.18), transparent 55%),
+    radial-gradient(1200px 700px at 50% 120%, rgba(16, 185, 129, 0.12), transparent 55%),
+    var(--bg);
+}
+
+/* Utilities */
+.container {
+  width: min(1200px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.muted { color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 10px 14px;
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease, background .12s ease;
+}
+
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn:active { transform: translateY(0); }
+.btn:focus { outline: none; box-shadow: var(--focus); }
+.btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: white;
+}
+
+.btn-danger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: linear-gradient(135deg, var(--danger), rgba(239, 68, 68, 0.70));
+  color: white;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.badge-success { border-color: rgba(22, 163, 74, 0.35); }
+.badge-danger { border-color: rgba(239, 68, 68, 0.35); }
+
+/* Forms */
+.input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 10px 12px;
+}
+.input:focus { outline: none; box-shadow: var(--focus); }
+
+/* Links */
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
